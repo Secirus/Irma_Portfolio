@@ -13,6 +13,20 @@
   --ease: cubic-bezier(.2,.8,.2,1);
 }
 
+/* Samsung Internet (and some other phone browsers) ignore color-scheme and force their own
+   dark recolouring, unless the site has its own prefers-color-scheme: dark styles. So we
+   "have" a dark theme that is simply the same light palette, which keeps the site as designed. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: only light;
+    --bg: #f6f4ee;
+    --fg: #1e3b29;
+    --muted: #34613f;
+    --card: #ebe8df;
+  }
+  html, body { background: var(--bg); color: var(--fg); }
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
