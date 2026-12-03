@@ -1,8 +1,7 @@
-/* Colours. Light by default; a matching dark theme when the phone/computer is in dark mode.
-   (Phone browsers like Samsung Internet otherwise force their own dark recolouring, which made
-   text light green on the cream 3D background.) */
+/* Colours. The site is always light, even when the computer/phone is in dark mode.
+   (Samsung Internet darkens it anyway with its own filter; see the .samsung tint below.) */
 :root {
-  color-scheme: light dark;
+  color-scheme: only light;
   --bg: #f6f4ee;
   --bg-rgb: 246, 244, 238;
   --fg: #1e3b29;
@@ -21,27 +20,11 @@
 }
 /* Samsung Internet's own dark mode tells sites "light mode", then darkens the light page with a
    filter that keeps each colour's tint: our cream came out brown. A faint green tint (only in Samsung
-   Internet, only in light mode) makes that filter land on a dark forest green instead. */
-@media (prefers-color-scheme: light) {
-  :root.samsung {
-    --bg: #edf4ee;
-    --bg-rgb: 237, 244, 238;
-    --card: #e1ebe2;
-  }
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f2a1c;
-    --bg-rgb: 15, 42, 28;
-    --fg: #eeece3;
-    --muted: #b9cdb9;
-    --line: rgba(238, 236, 227, 0.16);
-    --card: #173826;
-    --glass: rgba(28, 62, 43, 0.6);
-    --glass-hi: #24503a;
-    --a: #9db89e;
-    --b: #a9c5ab;
-  }
+   Internet) makes that filter land on a dark forest green instead. */
+:root.samsung {
+  --bg: #edf4ee;
+  --bg-rgb: 237, 244, 238;
+  --card: #e1ebe2;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }

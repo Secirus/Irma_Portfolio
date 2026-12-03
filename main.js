@@ -20,11 +20,9 @@ addEventListener('pointermove', (e) => {
 
 const heroScene = new THREE.Scene();
 heroScene.fog = new THREE.FogExp2(0xf6f4ee, 0.07);
-// Haze in the page background colour, following light/dark mode
-const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+// Haze in the page background colour
 const syncFog = () => heroScene.fog.color.set(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#f6f4ee');
 syncFog();
-darkMQ.addEventListener('change', syncFog);
 const heroCam = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
 heroCam.position.set(0, 0, 6);
 
