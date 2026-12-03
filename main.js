@@ -3,7 +3,9 @@ import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canvas = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+// Transparent canvas: the page's own CSS background shows through, so the scene always matches the
+// light/dark theme (and any phone browser recolouring) instead of painting its own cream backdrop.
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.autoClear = false;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -18,6 +20,11 @@ addEventListener('pointermove', (e) => {
 
 const heroScene = new THREE.Scene();
 heroScene.fog = new THREE.FogExp2(0xf6f4ee, 0.07);
+// Haze in the page background colour, following light/dark mode
+const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+const syncFog = () => heroScene.fog.color.set(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#f6f4ee');
+syncFog();
+darkMQ.addEventListener('change', syncFog);
 const heroCam = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
 heroCam.position.set(0, 0, 6);
 
@@ -463,7 +470,7 @@ function frame() {
 
   renderer.setScissorTest(false);
   renderer.setViewport(0, 0, w, h);
-  renderer.setClearColor(0xf6f4ee);
+  renderer.setClearColor(0x000000, 0);
   renderer.clear();
   renderer.render(heroScene, heroCam);
 
