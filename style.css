@@ -21,14 +21,14 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141d17;
-    --bg-rgb: 20, 29, 23;
+    --bg: #0f2a1c;
+    --bg-rgb: 15, 42, 28;
     --fg: #eeece3;
     --muted: #b9cdb9;
     --line: rgba(238, 236, 227, 0.16);
-    --card: #1d2a21;
-    --glass: rgba(34, 48, 39, 0.6);
-    --glass-hi: #2a3b30;
+    --card: #173826;
+    --glass: rgba(28, 62, 43, 0.6);
+    --glass-hi: #24503a;
     --a: #9db89e;
     --b: #a9c5ab;
   }
