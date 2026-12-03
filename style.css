@@ -19,6 +19,16 @@
   --sans: "Inter", system-ui, sans-serif;
   --ease: cubic-bezier(.2,.8,.2,1);
 }
+/* Samsung Internet's own dark mode tells sites "light mode", then darkens the light page with a
+   filter that keeps each colour's tint: our cream came out brown. A faint green tint (only in Samsung
+   Internet, only in light mode) makes that filter land on a dark forest green instead. */
+@media (prefers-color-scheme: light) {
+  :root.samsung {
+    --bg: #edf4ee;
+    --bg-rgb: 237, 244, 238;
+    --card: #e1ebe2;
+  }
+}
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0f2a1c;
