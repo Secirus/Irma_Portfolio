@@ -273,3 +273,13 @@ footer { text-align: center; padding: 36px 16px; color: var(--muted); border-top
   .car-count { grid-column: 2; grid-row: 2; }
   .car-next { grid-column: 3; grid-row: 2; }
 }
+
+/* Company: shop projects, one per slide */
+.category { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 400; margin-bottom: 28px; }
+.car-track > .project { flex: 0 0 100%; min-width: 0; }
+.project .item { width: 100%; }
+.project-info { padding: 24px 4px 8px; max-width: 640px; }
+.project-info h3 { font-size: clamp(1.5rem, 2.5vw, 1.9rem); }
+.project-info p { color: var(--muted); margin-top: 8px; }
+.project-info .project-status { color: var(--b); margin-top: 16px; }
+.car-nav:disabled { opacity: .35; cursor: default; transform: none; background: var(--glass); }

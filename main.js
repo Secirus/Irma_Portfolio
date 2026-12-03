@@ -289,6 +289,7 @@ document.querySelectorAll('.carousel').forEach((car) => {
   };
   car.querySelector('.car-prev').addEventListener('click', () => go(i - 1));
   car.querySelector('.car-next').addEventListener('click', () => go(i + 1));
+  if (slides.length < 2) car.querySelectorAll('.car-nav').forEach((b) => (b.disabled = true)); // only one slide so far
   go(0);
 });
 

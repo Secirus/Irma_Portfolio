@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 <script type="importmap">
 {
   "imports": {
@@ -94,13 +94,35 @@
     </div>
   </section>
 
-  <section id="company" class="section about about-left">
+  <section id="company" class="section">
     <div class="section-head">
       <p class="mono eyebrow">02 — Company</p>
       <h2>Coming soon.</h2>
+      <p class="section-note">I'm currently in the process of starting my own business. Here's a sneak peek at the 3D assets I'll be selling!</p>
     </div>
-    <div class="about-body">
-      <p>I'm currently in the process of starting my own business. Stay tuned for more updates!</p>
+
+    <h3 class="category">Unity Assets</h3>
+    <!-- One slide per project. To add a project, copy an <article class="project"> block.
+         When a video is ready, swap the <img> for:
+         <video src="renders/Company/…/….mp4" muted loop playsinline preload="metadata"></video> -->
+    <div class="carousel projects" aria-roledescription="carousel" aria-label="Unity assets">
+      <button class="car-nav car-prev" aria-label="Previous project">‹</button>
+      <div class="car-window">
+        <div class="car-track">
+        <article class="project" aria-roledescription="slide">
+          <figure class="item" style="--ar:1.7778" data-title="Unity Grass Shader">
+            <img src="renders/Company/grass-shader/meadow-2.jpg" alt="A sunny, rolling meadow of soft green grass with purple wildflowers, a dirt path and low drifting fog under a blue sky" loading="lazy" decoding="async">
+          </figure>
+          <div class="project-info">
+            <h3>Unity Grass Shader</h3>
+            <p>A soft, painterly grass shader for Unity, made for dreamy meadows full of wildflowers.</p>
+            <p class="mono project-status">Coming soon</p>
+          </div>
+        </article>
+        </div>
+      </div>
+      <button class="car-nav car-next" aria-label="Next project">›</button>
+      <p class="car-count mono" aria-live="polite"></p>
     </div>
   </section>
 
@@ -138,6 +160,6 @@
 
 <footer class="mono">© <span id="year"></span> Irma Andersson · 3D artist</footer>
 
-<script type="module" src="main.js?v=26"></script>
+<script type="module" src="main.js?v=27"></script>
 </body>
 </html>
