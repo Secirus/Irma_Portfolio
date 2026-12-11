@@ -292,3 +292,4 @@ footer { text-align: center; padding: 36px 16px; color: var(--muted); border-top
   .media-next { grid-column: 3; grid-row: 2; }
 }
 @media (min-width: 701px) { .media + .project-info { padding-left: 68px; } } /* line up with the media, past its arrow */
+.studio-services { color: var(--b); margin-top: 20px; line-height: 1.8; }
