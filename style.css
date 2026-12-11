@@ -299,3 +299,11 @@ footer { text-align: center; padding: 36px 16px; color: var(--muted); border-top
   width: clamp(72px, 9vw, 112px); height: auto; aspect-ratio: 1; flex: none; border-radius: 50%; object-fit: cover;
   border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--line), 0 18px 36px -18px rgba(38,48,42,.45);
 }
+
+/* Pulang (by Khurasan): the font from the Little Mira Studio logo, used only for the company name */
+@font-face {
+  font-family: "Pulang";
+  src: url("fonts/Pulang.otf") format("opentype"), url("fonts/Pulang.ttf") format("truetype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+.studio-title h2 { font-family: "Pulang", var(--serif); letter-spacing: 0; }
