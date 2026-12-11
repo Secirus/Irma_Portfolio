@@ -219,7 +219,7 @@ heroScene.add(heroGroup, particles);
 
 // ---------- Gallery: tilt, compare sliders, video autoplay, lightbox ----------
 
-const items = [...document.querySelectorAll('.item')];
+const items = [...document.querySelectorAll('.item:not(.yt)')]; // YouTube frames play in place, not in the lightbox
 
 items.forEach((el) => {
   if (!el.classList.contains('compare')) el.tabIndex = 0;
@@ -275,9 +275,9 @@ document.querySelectorAll('.compare').forEach((el) => {
 });
 
 document.querySelectorAll('.carousel').forEach((car) => {
-  const track = car.querySelector('.car-track');
+  const track = car.querySelector(':scope > .car-window > .car-track');
   const slides = [...track.children];
-  const count = car.querySelector('.car-count');
+  const count = car.querySelector(':scope > .car-count');
   let i = 0;
   const go = (n) => {
     i = (n + slides.length) % slides.length;
@@ -285,10 +285,41 @@ document.querySelectorAll('.carousel').forEach((car) => {
     slides.forEach((s, k) => (s.inert = k !== i)); // keep hidden slides out of the tab order
     count.textContent = `${i + 1} / ${slides.length}`;
   };
-  car.querySelector('.car-prev').addEventListener('click', () => go(i - 1));
-  car.querySelector('.car-next').addEventListener('click', () => go(i + 1));
-  if (slides.length < 2) car.querySelectorAll('.car-nav').forEach((b) => (b.disabled = true)); // only one slide so far
+  car.querySelector(':scope > .car-prev').addEventListener('click', () => go(i - 1));
+  car.querySelector(':scope > .car-next').addEventListener('click', () => go(i + 1));
+  if (slides.length < 2) car.classList.add('single'); // only one slide so far: hide its arrows
   go(0);
+});
+
+// Project media strips: swipe or scroll sideways, or use the arrows. Snaps one video/picture at a time.
+const pauseYouTube = (f) => f.contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+document.querySelectorAll('.media').forEach((box) => {
+  const track = box.querySelector('.media-track');
+  const slides = [...track.children];
+  const count = box.querySelector('.media-count');
+  const prev = box.querySelector('.media-prev');
+  const next = box.querySelector('.media-next');
+  let i = -1;
+  const at = () => Math.round(track.scrollLeft / track.clientWidth);
+  const show = () => {
+    const n = Math.max(0, Math.min(at(), slides.length - 1));
+    if (n === i) return;
+    if (i >= 0) slides[i].querySelectorAll('iframe').forEach(pauseYouTube); // stop a video once it's swiped away
+    i = n;
+    count.textContent = `${i + 1} / ${slides.length}`;
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+  };
+  const go = (n) => track.scrollTo({ left: n * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+  prev.addEventListener('click', () => go(at() - 1));
+  next.addEventListener('click', () => go(at() + 1));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(at() - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(at() + 1); }
+  });
+  track.addEventListener('scroll', show, { passive: true });
+  addEventListener('resize', () => track.scrollTo({ left: i * track.clientWidth })); // stay on the same slide
+  show();
 });
 
 const vio = new IntersectionObserver((entries) => {
@@ -341,9 +372,9 @@ function openLightbox(i) {
     media.alt = img.alt;
   }
   stage.replaceChildren(media);
-  const h = el.querySelector('figcaption h3').textContent;
-  const sub = el.querySelector('figcaption p').textContent;
-  caption.textContent = `${h} · ${sub} — ${current + 1} / ${items.length}`;
+  const h = el.querySelector('figcaption h3')?.textContent ?? el.dataset.title ?? '';
+  const sub = el.querySelector('figcaption p')?.textContent;
+  caption.textContent = `${sub ? `${h} · ${sub}` : h} — ${current + 1} / ${items.length}`;
   if (!lb.open) lb.showModal();
 }
 

@@ -266,3 +266,28 @@ footer { text-align: center; padding: 36px 16px; color: var(--muted); border-top
 .project-info p { color: var(--muted); margin-top: 8px; }
 .project-info .project-status { color: var(--b); margin-top: 16px; }
 .car-nav:disabled { opacity: .35; cursor: default; transform: none; background: var(--glass); }
+
+/* Only one project so far: no project arrows, the slide takes the full width */
+.carousel.single { grid-template-columns: 1fr; }
+.carousel.single > .car-nav, .carousel.single > .car-count { display: none; }
+.carousel.single > .car-window { grid-column: 1; }
+
+/* A project's videos and pictures: a sideways-scrolling strip that snaps one at a time */
+.media { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; }
+.media-track {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: none; border-radius: 6px; min-width: 0;
+}
+.media-track::-webkit-scrollbar { display: none; }
+.media-track:focus-visible { outline: 1px solid var(--b); outline-offset: 4px; }
+.media-track > .item { flex: 0 0 100%; aspect-ratio: 16 / 9; scroll-snap-align: start; scroll-snap-stop: always; }
+.item.yt { cursor: auto; background: #000; }
+.item.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.media-count { grid-column: 1 / -1; text-align: center; color: var(--muted); }
+@media (max-width: 700px) {
+  .media-track { grid-column: 1 / -1; grid-row: 1; }
+  .media-prev { grid-column: 1; grid-row: 2; }
+  .media-count { grid-column: 2; grid-row: 2; }
+  .media-next { grid-column: 3; grid-row: 2; }
+}
+@media (min-width: 701px) { .media + .project-info { padding-left: 68px; } } /* line up with the media, past its arrow */
