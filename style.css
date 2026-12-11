@@ -281,7 +281,8 @@ footer { text-align: center; padding: 36px 16px; color: var(--muted); border-top
 .media-track::-webkit-scrollbar { display: none; }
 .media-track:focus-visible { outline: 1px solid var(--b); outline-offset: 4px; }
 .media-track > .item { flex: 0 0 100%; aspect-ratio: 16 / 9; scroll-snap-align: start; scroll-snap-stop: always; }
-.item.yt { cursor: auto; background: #000; }
+/* No hover zoom on YouTube frames: scaling an embedded player lets a thin dark edge flicker around it */
+.item.yt, .item.yt:hover { cursor: auto; background: var(--card); transform: none; will-change: auto; }
 .item.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .media-count { grid-column: 1 / -1; text-align: center; color: var(--muted); }
 @media (max-width: 700px) {
