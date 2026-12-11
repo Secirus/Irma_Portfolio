@@ -293,3 +293,9 @@ footer { text-align: center; padding: 36px 16px; color: var(--muted); border-top
 }
 @media (min-width: 701px) { .media + .project-info { padding-left: 68px; } } /* line up with the media, past its arrow */
 .studio-services { color: var(--b); margin-top: 20px; line-height: 1.8; }
+/* Company name with the round logo badge beside it */
+.studio-title { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 28px); }
+.studio-badge {
+  width: clamp(72px, 9vw, 112px); height: auto; aspect-ratio: 1; flex: none; border-radius: 50%; object-fit: cover;
+  border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--line), 0 18px 36px -18px rgba(38,48,42,.45);
+}
