@@ -197,6 +197,10 @@ h3 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; letter-spac
   transform-style: preserve-3d; transition: transform .3s ease-out, background .4s;
   position: relative; overflow: hidden;
 }
+/* Five cards: 3 + 2 on wide screens, 2 + 2 + 1 (last one full width) on medium, one column on phones */
+@media (min-width: 1000px) { .services { grid-template-columns: repeat(6, 1fr); } .service { grid-column: span 2; } .service:nth-last-child(-n+2) { grid-column: span 3; } }
+@media (min-width: 620px) and (max-width: 999px) { .services { grid-template-columns: 1fr 1fr; } .service:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (max-width: 619px) { .services { grid-template-columns: minmax(0, 1fr); } }
 .service:hover { background: var(--glass-hi); }
 .service::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
