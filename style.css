@@ -188,7 +188,8 @@ h3 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; letter-spac
 .about-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 48px; }
 /* About me page: text on the left, the floating island illustration on the right */
 .about-me { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
-.about-me .section-head { margin-bottom: 40px; }
+/* The heading spans both columns so it stays on one line; text and island sit side by side below it */
+.about-me .section-head { grid-column: 1 / -1; margin-bottom: 0; }
 /* The PNG has empty space around the island: crop it away (shows x 540–1840 of the 1920px image) */
 .about-art img { display: block; width: 100%; height: auto; aspect-ratio: 1300 / 1080; object-fit: cover; object-position: 87% 50%; animation: island-float 6s ease-in-out infinite; }
 @keyframes island-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
