@@ -196,6 +196,10 @@ h3 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; letter-spac
 /* A slower side-to-side sway on the wrapper, so it drifts out of step with the bob */
 .about-art { animation: island-sway 9s ease-in-out infinite; }
 @keyframes island-sway { 0%, 100% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
+/* Clicking the island drops icons (main.js) that pile up along the bottom of the screen */
+.about-art img { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.icon-pile { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+.icon-pile img { position: absolute; top: 0; left: 0; will-change: transform; }
 @media (max-width: 800px) {
   .about-me { grid-template-columns: minmax(0, 1fr); }
   .about-art { max-width: 560px; margin: 0 auto; }

@@ -394,6 +394,81 @@ addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') openLightbox(current + 1);
 });
 
+// ---------- About me: click the island to drop icons ----------
+// Add more icons by putting the PNG in the icons folder and its name in this list.
+const DROP_ICONS = ['blendericon.png', 'planticon.png', 'unityicon.png'];
+const island = document.querySelector('.about-art img');
+if (island) {
+  const layer = document.createElement('div');
+  layer.className = 'icon-pile';
+  layer.setAttribute('aria-hidden', 'true');
+  document.body.append(layer);
+
+  // Resting icons: x = centre in px, b = how far their base sits above the bottom of the screen.
+  // The PNGs have empty margins, so only the middle ~70% of each counts when stacking.
+  const landed = [];
+  const HIT = 0.35;
+  const iconSize = () => Math.round(Math.min(110, Math.max(64, innerWidth * 0.08)));
+  const place = (el, x, y, s, rot) => (el.style.transform = `translate(${x - s / 2}px, ${y - s / 2}px) rotate(${rot}deg)`);
+  // Top of the pile under x, in screen coordinates
+  const floorAt = (x, s) => {
+    let top = innerHeight;
+    for (const l of landed) {
+      if (Math.abs(l.x - x) < (l.s + s) * HIT) top = Math.min(top, innerHeight - l.b - l.s * HIT * 2);
+    }
+    return top;
+  };
+
+  function drop(name) {
+    if (landed.length >= 80) return;
+    const s = iconSize();
+    const r = island.getBoundingClientRect();
+    const el = document.createElement('img');
+    el.src = `icons/${name}`;
+    el.alt = '';
+    el.style.width = el.style.height = `${s}px`;
+    layer.append(el);
+    let x = r.left + r.width * (0.3 + Math.random() * 0.5);
+    let y = r.top + r.height * 0.55;
+    let vx = (Math.random() - 0.5) * 360, vy = -260 - Math.random() * 120; // px/s: a little hop out of the island
+    let rot = Math.random() * 40 - 20, spin = (Math.random() - 0.5) * 360;
+    let last = performance.now(), bounced = false;
+    const settle = () => {
+      const l = { el, x, s, rot, b: innerHeight - (y + s * HIT) };
+      landed.push(l);
+      place(el, x, y, s, rot);
+    };
+    if (reduceMotion) { y = floorAt(x, s) - s * HIT; settle(); return; }
+    const step = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      vy += 2200 * dt;
+      x += vx * dt; y += vy * dt; rot += spin * dt;
+      if (x < s / 2) { x = s / 2; vx = Math.abs(vx) * 0.5; }
+      if (x > innerWidth - s / 2) { x = innerWidth - s / 2; vx = -Math.abs(vx) * 0.5; }
+      const floor = floorAt(x, s) - s * HIT;
+      if (vy > 0 && y >= floor) {
+        y = floor;
+        if (!bounced && vy > 500) { vy *= -0.3; vx *= 0.5; spin *= 0.4; bounced = true; }
+        else { place(el, x, y, s, rot); settle(); return; }
+      }
+      place(el, x, y, s, rot);
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  island.addEventListener('click', () => DROP_ICONS.forEach((name, i) => setTimeout(() => drop(name), i * 350)));
+
+  // Keep the pile on the bottom edge when the window changes size
+  addEventListener('resize', () => {
+    for (const l of landed) {
+      l.x = Math.min(l.x, innerWidth - l.s / 2);
+      place(l.el, l.x, innerHeight - l.b - l.s * HIT, l.s, l.rot);
+    }
+  });
+}
+
 // ---------- DOM effects: tilt, reveal, counters ----------
 
 document.querySelectorAll('.tilt').forEach((el) => {
