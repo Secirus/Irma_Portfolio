@@ -452,7 +452,7 @@ if (island) {
       landed.push(l);
       place(el, x, y, s, rot);
     };
-    if (reduceMotion) { y = floorAt(x, s) - s * HIT; settle(); return; }
+    if (reduceMotion) { x = target; y = best - s * HIT; settle(); return; }
     const step = (now) => {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
