@@ -5,7 +5,9 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canvas = document.getElementById('gl');
 // Transparent canvas: the page's own CSS background shows through, so the scene always matches the
 // light/dark theme (and any phone browser recolouring) instead of painting its own cream backdrop.
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+// On pages without #gl (About me) canvas is null, and three.js throws on null: pass undefined so it
+// makes its own unused canvas, and the rest of this script (icon drop, reveal, footer year) still runs.
+const renderer = new THREE.WebGLRenderer({ canvas: canvas || undefined, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.autoClear = false;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
