@@ -432,7 +432,19 @@ if (island) {
     layer.append(el);
     let x = r.left + r.width * (0.3 + Math.random() * 0.5);
     let y = r.top + r.height * 0.55;
-    let vx = (Math.random() - 0.5) * 360, vy = -260 - Math.random() * 120; // px/s: a little hop out of the island
+    let vy = -260 - Math.random() * 120; // px/s: a little hop out of the island
+    // Aim for the lowest of a handful of random spots across the screen, so the pile spreads out
+    // along the bottom instead of stacking into a tower under the island.
+    let target = x, best = -Infinity;
+    for (let k = 0; k < 10; k++) {
+      const tx = s / 2 + Math.random() * (innerWidth - s);
+      const f = floorAt(tx, s);
+      if (f > best + 1) { best = f; target = tx; }
+    }
+    // Time to fall from y to that floor under gravity, then the sideways speed that gets there
+    const G = 2200, drop = best - s * HIT - y;
+    const t = (-vy + Math.sqrt(vy * vy + 2 * G * Math.max(drop, 0))) / G;
+    let vx = (target - x) / Math.max(t, 0.2);
     let rot = Math.random() * 40 - 20, spin = (Math.random() - 0.5) * 360;
     let last = performance.now(), bounced = false;
     const settle = () => {
@@ -444,7 +456,7 @@ if (island) {
     const step = (now) => {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
-      vy += 2200 * dt;
+      vy += G * dt;
       x += vx * dt; y += vy * dt; rot += spin * dt;
       if (x < s / 2) { x = s / 2; vx = Math.abs(vx) * 0.5; }
       if (x > innerWidth - s / 2) { x = innerWidth - s / 2; vx = -Math.abs(vx) * 0.5; }
