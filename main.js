@@ -458,7 +458,15 @@ if (island) {
     requestAnimationFrame(step);
   }
 
-  island.addEventListener('click', () => DROP_ICONS.forEach((name, i) => setTimeout(() => drop(name), i * 350)));
+  island.addEventListener('click', () => {
+    // Click feedback: squish down quickly, then spring back to full size over about a second.
+    // Uses the separate `scale` property so it doesn't fight the CSS bobbing on `transform`.
+    island.animate(
+      [{ scale: '1' }, { scale: '0.9', offset: 0.15 }, { scale: '1.03', offset: 0.6 }, { scale: '1' }],
+      { duration: reduceMotion ? 300 : 1000, easing: 'ease-out' }
+    );
+    DROP_ICONS.forEach((name, i) => setTimeout(() => drop(name), i * 350));
+  });
 
   // Keep the pile on the bottom edge when the window changes size
   addEventListener('resize', () => {
