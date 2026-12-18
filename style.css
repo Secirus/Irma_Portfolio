@@ -187,14 +187,15 @@ h3 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; letter-spac
 @media (max-width: 800px) { .about-left { grid-template-columns: minmax(0, 1fr); } }
 .about-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 48px; }
 /* About me page: text on the left, the floating island illustration on the right */
-.about-me { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.about-me { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
 .about-me .section-head { margin-bottom: 40px; }
 /* The PNG has empty space around the island: crop it away (shows x 540–1840 of the 1920px image) */
 .about-art img { display: block; width: 100%; height: auto; aspect-ratio: 1300 / 1080; object-fit: cover; object-position: 87% 50%; animation: island-float 6s ease-in-out infinite; }
-@keyframes island-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+/* Drifts in a slow loop: up and to one side, then back down past the middle to the other side */
+@keyframes island-float { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(6px, -8px); } 50% { transform: translate(0, -16px); } 75% { transform: translate(-6px, -8px); } }
 @media (max-width: 800px) {
   .about-me { grid-template-columns: minmax(0, 1fr); }
-  .about-art { max-width: 480px; margin: 0 auto; }
+  .about-art { max-width: 560px; margin: 0 auto; }
 }
 
 /* Services */
