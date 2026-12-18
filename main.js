@@ -455,8 +455,11 @@ function resize() {
   heroCam.aspect = w / h;
   heroCam.updateProjectionMatrix();
 }
-addEventListener('resize', resize);
-resize();
+// Pages without the #gl canvas (About me) skip the 3D flower entirely
+if (canvas) {
+  addEventListener('resize', resize);
+  resize();
+}
 
 const clock = new THREE.Clock();
 const motion = reduceMotion ? 0.15 : 1;
@@ -506,4 +509,4 @@ function frame() {
 
   requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
+if (canvas) requestAnimationFrame(frame);
