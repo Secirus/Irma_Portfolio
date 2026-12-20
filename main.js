@@ -399,20 +399,20 @@ addEventListener('keydown', (e) => {
 // ---------- About me: click the island to drop icons ----------
 // Add more icons by putting the PNG in the icons folder and its name in this list.
 const DROP_ICONS = ['blendericon.png', 'planticon.png', 'unityicon.png', 'caticon.png', 'foodicon.png', 'gamecubeicon.png', 'springicon.png'];
-// Where dropped icons end up sitting on the island, in pixels of the original 1920×1080 aboutme.png:
-// x = middle of the icon, y = where its base rests on the grass. Add a spot here for each new icon.
+// Where dropped icons end up sitting on the island, in pixels of the 1497×1080 aboutme_*.png layers:
+// x = middle of the icon, y = where its base rests on the grass. Icons are drawn in front of the
+// aboutme_me layer and behind aboutme_shrubs, so a spot just behind a shrub makes the icon peek out.
 // One spot per icon, in the same order as DROP_ICONS.
 const ISLAND_SPOTS = [
-  [640, 580], // blender
-  [950, 590], // plant
-  [1740, 560], // unity
-  [800, 590], // cat
-  [1400, 610], // food
-  [1260, 615], // gamecube
-  [1570, 595], // spring
+  [205, 552], // blender
+  [450, 600], // plant
+  [1330, 538], // unity
+  [335, 545], // cat, behind the little bush on the left
+  [1225, 592], // food
+  [870, 585], // gamecube, behind the bush in front of Irma's legs
+  [570, 600], // spring
 ];
-const island = document.querySelector('.about-art img');
-const islandBox = document.querySelector('.about-art .island');
+const island = document.querySelector('.about-art .island');
 const islandIcons = document.querySelector('.island-icons');
 if (island) {
   const layer = document.createElement('div');
@@ -446,8 +446,7 @@ if (island) {
       const icon = document.createElement('img');
       icon.src = `icons/${name}`;
       icon.alt = '';
-      // The visible part of the PNG is x 540–1840 of 1920 (see .about-art img in style.css)
-      icon.style.left = `${((px - 540) / 1300) * 100}%`;
+      icon.style.left = `${(px / 1497) * 100}%`;
       icon.style.top = `${(py / 1080) * 100}%`;
       islandIcons.append(icon);
       icon.animate(
@@ -514,7 +513,7 @@ if (island) {
     // Click feedback: squish down quickly, then spring back to full size over about a second.
     // Uses the separate `scale` property so it doesn't fight the CSS bobbing on `transform`.
     // It squishes the wrapper, so any icons already sitting on the island squish along with it.
-    islandBox.animate(
+    island.animate(
       [{ scale: '1' }, { scale: '0.9', offset: 0.15 }, { scale: '1.03', offset: 0.6 }, { scale: '1' }],
       { duration: reduceMotion ? 300 : 1000, easing: 'ease-out' }
     );

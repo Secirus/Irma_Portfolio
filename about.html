@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=42">
+<link rel="stylesheet" href="style.css?v=43">
 <script type="importmap">
 {
   "imports": {
@@ -53,8 +53,11 @@
     </div>
     <div class="about-art">
       <div class="island">
-        <img src="aboutme.png" alt="Illustration of Irma, with big curly hair and blue overalls, sitting and waving on a little floating grassy island" width="1920" height="1080">
+        <!-- Three stacked layers so dropped icons sit in front of Irma but behind the shrubs -->
+        <img src="aboutme_island.png" alt="Illustration of Irma, with big curly hair and blue overalls, sitting and waving on a little floating grassy island" width="1497" height="1080">
+        <img class="layer" src="aboutme_me.png" alt="" width="1497" height="1080">
         <div class="island-icons" aria-hidden="true"></div>
+        <img class="layer" src="aboutme_shrubs.png" alt="" width="1497" height="1080">
       </div>
     </div>
   </section>
@@ -70,6 +73,6 @@
 
 <footer class="mono">© <span id="year"></span> Irma Andersson · 3D artist</footer>
 
-<script type="module" src="main.js?v=37"></script>
+<script type="module" src="main.js?v=38"></script>
 </body>
 </html>
