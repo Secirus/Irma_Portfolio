@@ -411,7 +411,7 @@ const ISLAND_SPOTS = [
   [290, 575, 'back', 2], // cat, behind the little bush on the left
   [1225, 592, 'front'], // food
   [870, 585, 'back'], // gamecube, behind the bush in front of Irma's legs
-  [570, 600, 'front'], // spring
+  [570, 580, 'front'], // spring
 ];
 const island = document.querySelector('.about-art .island');
 const islandIcons = { back: document.querySelector('.island-icons:not(.front)'), front: document.querySelector('.island-icons.front') };
