@@ -405,10 +405,10 @@ const DROP_ICONS = ['blendericon.png', 'planticon.png', 'unityicon.png', 'catico
 // 'back' tucks it behind them. An optional fourth number scales that icon (2 = twice as big).
 // One spot per icon, in the same order as DROP_ICONS.
 const ISLAND_SPOTS = [
-  [1330, 538, 'back'], // blender
+  [1330, 538, 'front'], // blender
   [450, 600, 'front'], // plant
   [720, 495, 'back'], // unity, on the grass behind Irma's legs
-  [290, 575, 'front', 2], // cat
+  [290, 575, 'back', 2], // cat, behind the little bush on the left
   [1225, 592, 'front'], // food
   [870, 585, 'back'], // gamecube, behind the bush in front of Irma's legs
   [570, 600, 'front'], // spring
