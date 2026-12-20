@@ -400,14 +400,15 @@ addEventListener('keydown', (e) => {
 // Add more icons by putting the PNG in the icons folder and its name in this list.
 const DROP_ICONS = ['blendericon.png', 'planticon.png', 'unityicon.png', 'caticon.png', 'foodicon.png', 'gamecubeicon.png', 'springicon.png'];
 // Where dropped icons end up sitting on the island, in pixels of the 1497×1080 aboutme_*.png layers:
-// x = middle of the icon, y = where its base rests on the grass. Icons are always in front of the
-// aboutme_me layer; 'front' puts one in front of aboutme_shrubs too, 'back' tucks it behind them.
+// x = middle of the icon (bigger = further right), y = where its base rests on the grass (bigger = lower).
+// Icons are always in front of the aboutme_me layer; 'front' puts one in front of aboutme_shrubs too,
+// 'back' tucks it behind them. An optional fourth number scales that icon (2 = twice as big).
 // One spot per icon, in the same order as DROP_ICONS.
 const ISLAND_SPOTS = [
-  [200, 552, 'back'], // blender
+  [1330, 538, 'back'], // blender
   [450, 600, 'front'], // plant
-  [1330, 538, 'back'], // unity
-  [325, 568, 'front'], // cat
+  [720, 495, 'back'], // unity, on the grass behind Irma's legs
+  [290, 575, 'front', 2], // cat
   [1225, 592, 'front'], // food
   [870, 585, 'back'], // gamecube, behind the bush in front of Irma's legs
   [570, 600, 'front'], // spring
@@ -442,11 +443,12 @@ if (island) {
     l.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-in', fill: 'forwards' }).finished.then(() => {
       l.el.remove();
       landed.splice(landed.indexOf(l), 1);
-      const [px, py, depth] = ISLAND_SPOTS[DROP_ICONS.indexOf(name) % ISLAND_SPOTS.length];
+      const [px, py, depth, scale = 1] = ISLAND_SPOTS[DROP_ICONS.indexOf(name) % ISLAND_SPOTS.length];
       const icon = document.createElement('img');
       icon.src = `icons/${name}`;
       icon.alt = '';
       icon.style.left = `${(px / 1497) * 100}%`;
+      if (scale !== 1) icon.style.width = `${10.4 * scale}%`; // 10.4% is the normal size in style.css
       icon.style.top = `${(py / 1080) * 100}%`;
       islandIcons[depth].append(icon);
       icon.animate(
