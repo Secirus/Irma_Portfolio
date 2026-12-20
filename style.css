@@ -195,8 +195,9 @@ h3 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; letter-spac
 .about-art .island > .layer { position: absolute; inset: 0; }
 /* The bob is on a wrapper so the icons sitting on the island (main.js) float along with it */
 .about-art .island { position: relative; animation: island-float 6s ease-in-out infinite; }
-/* Draw the island (and the icons sitting on it) 12% bigger than its column; scale stacks with the bob */
-@media (min-width: 801px) { .about-art .island { scale: 1.12; } }
+/* Draw the island (and the icons on it) 12% bigger than its column. This is on the outer wrapper
+   because the click squish in main.js animates scale on .island itself */
+@media (min-width: 801px) { .about-art { scale: 1.12; } }
 @keyframes island-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
 /* A slower side-to-side sway on the wrapper, so it drifts out of step with the bob */
 .about-art { animation: island-sway 9s ease-in-out infinite; }
