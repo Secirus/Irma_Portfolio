@@ -204,7 +204,7 @@ h3 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; letter-spac
 .icon-pile img { position: absolute; top: 0; left: 0; will-change: transform; }
 /* Once an icon has sat in the pile for a while it fades and reappears on the island */
 .island-icons { position: absolute; inset: 0; pointer-events: none; }
-.island-icons img { position: absolute; width: 11%; height: auto; transform: translate(-50%, -85%); }
+.island-icons img { position: absolute; width: 12%; height: auto; transform: translate(-50%, -85%); }
 @media (max-width: 800px) {
   .about-me { grid-template-columns: minmax(0, 1fr); }
   .about-art { max-width: 560px; margin: 0 auto; }
