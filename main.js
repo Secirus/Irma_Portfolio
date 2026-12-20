@@ -398,10 +398,19 @@ addEventListener('keydown', (e) => {
 
 // ---------- About me: click the island to drop icons ----------
 // Add more icons by putting the PNG in the icons folder and its name in this list.
-const DROP_ICONS = ['blendericon.png', 'planticon.png', 'unityicon.png'];
+const DROP_ICONS = ['blendericon.png', 'planticon.png', 'unityicon.png', 'caticon.png', 'foodicon.png', 'gamecubeicon.png', 'springicon.png'];
 // Where dropped icons end up sitting on the island, in pixels of the original 1920×1080 aboutme.png:
 // x = middle of the icon, y = where its base rests on the grass. Add a spot here for each new icon.
-const ISLAND_SPOTS = [[640, 580], [950, 590], [1740, 560], [800, 590], [1400, 610]];
+// One spot per icon, in the same order as DROP_ICONS.
+const ISLAND_SPOTS = [
+  [640, 580], // blender
+  [950, 590], // plant
+  [1740, 560], // unity
+  [800, 590], // cat
+  [1400, 610], // food
+  [1260, 615], // gamecube
+  [1570, 595], // spring
+];
 const island = document.querySelector('.about-art img');
 const islandBox = document.querySelector('.about-art .island');
 const islandIcons = document.querySelector('.island-icons');
