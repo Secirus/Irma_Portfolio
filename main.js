@@ -399,7 +399,12 @@ addEventListener('keydown', (e) => {
 // ---------- About me: click the island to drop icons ----------
 // Add more icons by putting the PNG in the icons folder and its name in this list.
 const DROP_ICONS = ['blendericon.png', 'planticon.png', 'unityicon.png'];
+// Where dropped icons end up sitting on the island, in pixels of the original 1920×1080 aboutme.png:
+// x = middle of the icon, y = where its base rests on the grass. Add a spot here for each new icon.
+const ISLAND_SPOTS = [[640, 580], [950, 590], [1740, 560], [800, 590], [1400, 610]];
 const island = document.querySelector('.about-art img');
+const islandBox = document.querySelector('.about-art .island');
+const islandIcons = document.querySelector('.island-icons');
 if (island) {
   const layer = document.createElement('div');
   layer.className = 'icon-pile';
@@ -421,8 +426,31 @@ if (island) {
     return top;
   };
 
+  // Each icon drops once, rests in the pile for a few seconds, fades out and then sits on the island
+  const claimed = new Set();
+  const PILE_TIME = 5000;
+  function moveToIsland(name, l) {
+    l.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-in', fill: 'forwards' }).finished.then(() => {
+      l.el.remove();
+      landed.splice(landed.indexOf(l), 1);
+      const [px, py] = ISLAND_SPOTS[DROP_ICONS.indexOf(name) % ISLAND_SPOTS.length];
+      const icon = document.createElement('img');
+      icon.src = `icons/${name}`;
+      icon.alt = '';
+      // The visible part of the PNG is x 540–1840 of 1920 (see .about-art img in style.css)
+      icon.style.left = `${((px - 540) / 1300) * 100}%`;
+      icon.style.top = `${(py / 1080) * 100}%`;
+      islandIcons.append(icon);
+      icon.animate(
+        reduceMotion
+          ? [{ opacity: 0 }, { opacity: 1 }]
+          : [{ opacity: 0, scale: '0.3' }, { opacity: 1, scale: '1.2', offset: 0.6 }, { opacity: 1, scale: '1' }],
+        { duration: reduceMotion ? 400 : 500, easing: 'ease-out' }
+      );
+    });
+  }
+
   function drop(name) {
-    if (landed.length >= 80) return;
     const s = iconSize();
     const r = island.getBoundingClientRect();
     const el = document.createElement('img');
@@ -451,6 +479,7 @@ if (island) {
       const l = { el, x, s, rot, b: innerHeight - (y + s * HIT) };
       landed.push(l);
       place(el, x, y, s, rot);
+      setTimeout(() => moveToIsland(name, l), PILE_TIME);
     };
     if (reduceMotion) { x = target; y = best - s * HIT; settle(); return; }
     const step = (now) => {
@@ -475,11 +504,17 @@ if (island) {
   island.addEventListener('click', () => {
     // Click feedback: squish down quickly, then spring back to full size over about a second.
     // Uses the separate `scale` property so it doesn't fight the CSS bobbing on `transform`.
-    island.animate(
+    // It squishes the wrapper, so any icons already sitting on the island squish along with it.
+    islandBox.animate(
       [{ scale: '1' }, { scale: '0.9', offset: 0.15 }, { scale: '1.03', offset: 0.6 }, { scale: '1' }],
       { duration: reduceMotion ? 300 : 1000, easing: 'ease-out' }
     );
-    DROP_ICONS.forEach((name, i) => setTimeout(() => drop(name), i * 350));
+    // Drop one random icon that hasn't dropped yet; once all are on the island, clicks just squish.
+    const left = DROP_ICONS.filter((n) => !claimed.has(n));
+    if (!left.length) return;
+    const name = left[Math.floor(Math.random() * left.length)];
+    claimed.add(name);
+    drop(name);
   });
 
   // Keep the pile on the bottom edge when the window changes size
