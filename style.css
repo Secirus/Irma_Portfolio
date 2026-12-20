@@ -195,6 +195,8 @@ h3 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; letter-spac
 .about-art .island > .layer { position: absolute; inset: 0; }
 /* The bob is on a wrapper so the icons sitting on the island (main.js) float along with it */
 .about-art .island { position: relative; animation: island-float 6s ease-in-out infinite; }
+/* Draw the island (and the icons sitting on it) 12% bigger than its column; scale stacks with the bob */
+@media (min-width: 801px) { .about-art .island { scale: 1.12; } }
 @keyframes island-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
 /* A slower side-to-side sway on the wrapper, so it drifts out of step with the bob */
 .about-art { animation: island-sway 9s ease-in-out infinite; }
@@ -209,7 +211,7 @@ h3 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; letter-spac
 .island-icons img { position: absolute; width: 10.4%; height: auto; transform: translate(-50%, -85%); }
 @media (max-width: 800px) {
   .about-me { grid-template-columns: minmax(0, 1fr); }
-  .about-art { max-width: 560px; margin: 0 auto; }
+  .about-art { max-width: 630px; margin: 0 auto; }
 }
 
 /* Services */
